@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Case study: how Hansel Davis recovered and now runs the internal operations app at Apex Dental Marketing, a US agency serving 45+ dental clinics."
+    />
+    <title>Case study: Apex Hub · Hansel Davis</title>
+    <link rel="stylesheet" href="../../style.css" />
+    <style>
+      .stat-row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .stat {
+        background: white;
+        border: 1px solid #eef2f6;
+        border-radius: 20px;
+        padding: 1.25rem;
+      }
+      .stat .num {
+        font-size: 1.6rem;
+        font-weight: 800;
+        color: #111827;
+        line-height: 1.2;
+      }
+      .stat .label {
+        font-size: 0.9rem;
+        color: #4b5563;
+        margin-top: 0.35rem;
+      }
+      .card ul {
+        padding-left: 1.1rem;
+        margin-top: 0.5rem;
+      }
+      .card li {
+        margin-bottom: 0.45rem;
+        line-height: 1.55;
+      }
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+      }
+      .tag {
+        background: #eef4ff;
+        color: #1e40af;
+        border-radius: 999px;
+        padding: 0.25rem 0.8rem;
+        font-size: 0.85rem;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <div class="nav-flex">
+          <div class="logo">Hansel<span style="color: #3b82f6">.dev</span></div>
+          <div class="nav-links">
+            <a href="../../index.html#experience">Back to Portfolio</a>
+            <a href="../index.html">All Projects</a>
+            <a href="../../resume.html" class="resume-tab">Resume</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container">
+          <span class="hero-badge">🦷 current role · case study · Sep 2026 – present</span>
+          <h1>
+            Apex Hub: from database outage to<br />
+            <span class="highlight">the app the agency runs on</span>
+          </h1>
+          <p class="hero-sub">
+            Apex Dental Marketing is a US agency that runs Meta ads, lead dialing and pay-per-show
+            billing for 45+ dental and orthodontic clinics. Apex Hub is its internal operations app.
+            When its database host went offline without warning, I rebuilt it. I've been its sole
+            owner and shipper since.
+          </p>
+          <div class="stat-row">
+            <div class="stat">
+              <div class="num">$0 → $1.30M</div>
+              <div class="label">treatment revenue made visible on the fulfilment dashboard</div>
+            </div>
+            <div class="stat">
+              <div class="num">~11% → ~70%</div>
+              <div class="label">bookings that carry an ad ID, after a UTM rollout to 122 Meta ads</div>
+            </div>
+            <div class="stat">
+              <div class="num">75 clinics</div>
+              <div class="label">re-synced after rebuilding Postgres from 89 migrations</div>
+            </div>
+            <div class="stat">
+              <div class="num">2,670 calls</div>
+              <div class="label">dial-log backlog cleared by fixing API auth</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-4" style="background: #f3f6fc">
+        <div class="container">
+          <div class="grid-2">
+            <div class="card">
+              <span class="pill">🛟 recovery &amp; ownership</span>
+              <h3>Brought the ops app back from an outage</h3>
+              <ul>
+                <li>Rebuilt the database in a new, company-owned Supabase project from the repo's 89 migrations, after checking them against a local dry run.</li>
+                <li>Fixed the migrations so they rebuild an empty database cleanly, which they couldn't do before.</li>
+                <li>Closed security gaps along the way: removed public access from 18 service-only views and 7 privileged functions, and restored row-level security where it was missing.</li>
+                <li>Reconnected HighLevel (agency OAuth), Windsor.ai, Stripe, Google Sheets/Drive and Slack, and re-synced 75 practices, 18 call agents and the ad-account mappings.</li>
+                <li>Set up a patch-based release workflow with Vercel auto-deploys, plus a token service that gives Make.com short-lived GHL tokens instead of storing them.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="pill">📈 reporting &amp; attribution</span>
+              <h3>Made revenue and ad performance visible</h3>
+              <ul>
+                <li>Added ad-set tracking and HighLevel attribution. Revenue on the fulfilment dashboard went from $0 to $1.30M, with spend and appointment counts unchanged.</li>
+                <li>Rolled out a standard UTM and ad-ID string to 122 of 144 active Meta ads across 26 ad accounts. I worked around a Meta API limit by bulk-editing in Ads Manager.</li>
+                <li>Fed the fulfilment tracker from the dialer's call log, so the agency could measure speed-to-lead for the first time.</li>
+                <li>Maintain the GHL, Windsor, Stripe, call-centre and 45+ clinic stat-sheet syncs. Every sync is idempotent, never overwrites hand-typed values with nulls, and alerts Slack on failure.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="pill">🎯 Meta Conversions API</span>
+              <h3>Built a compliant tracking system for clinics</h3>
+              <ul>
+                <li>Built a "Master Dataset" setup in the GHL snapshot: a $25 deposit product, landing-page and deposit funnels, and three CAPI workflows.</li>
+                <li>Built a lead survey that stays within Meta's health-data rules, and live-tested it with a successful CAPI event.</li>
+                <li>Removed health-condition wording from 10 clinic landing pages, checking each one live and keeping an undo log.</li>
+                <li>Rolled it out to the first 10 clinics, checking each one before publishing and tracking every cutover.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="pill">💳 pay-per-show billing</span>
+              <h3>Caught billing mistakes before clients saw them</h3>
+              <ul>
+                <li>Built a daily "not charged" check against Stripe that handles refunds, shared customers and declined cards, alerting only once per card.</li>
+                <li>Ran a pre-charge audit that corrected the billing queue for 9 clinics before a weekly charge run of about $5.7K and caught double-charge risks before they happened.</li>
+                <li>Shipped a list of 112 complimentary patients that every billing check reads, which removed false double-charge flags.</li>
+                <li>Traced missing and early charges back to the Make scenarios that caused them, and fixed them there.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="pill">🚀 client onboarding</span>
+              <h3>Automated onboarding from sales handoff to launch</h3>
+              <ul>
+                <li>One sales form now posts to three Slack channels, creates a Monday.com item, logs the payment and sends the right contract automatically.</li>
+                <li>The Hub creates each clinic's GHL sub-account from one master snapshot, sets up billing and creates the client's portal login, with a "Build again" button if a step fails.</li>
+                <li>Merged separate clinic snapshots into one master snapshot that covers every variant (general dentistry, ortho, virtual or in-person consults, Spanish, multi-location).</li>
+                <li>Split the onboarding SOPs into gates by system and moved them into Monday.com.</li>
+              </ul>
+            </div>
+            <div class="card">
+              <span class="pill">🧩 portal, tools &amp; AI</span>
+              <h3>Gave clinics and the team their own tools</h3>
+              <ul>
+                <li>Built a clinic-facing portal with dashboards, a patient tracker, calendar blocking synced to GHL, ad approvals and request forms.</li>
+                <li>Built a Slack ticket bot: tag <code>@apex</code> to create a ticket with priority, assignee and checklist.</li>
+                <li>Kept the AI call-transcription pipeline (call → transcript → AI notes on the lead) running through three breakages, and added Slack alerts so failures can't go unnoticed.</li>
+                <li>Wrote SOPs, runbooks and a quick-start guide so the next developer can take over.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="py-4">
+        <div class="container">
+          <div class="card">
+            <span class="pill">🛠️ stack</span>
+            <h3>What I used</h3>
+            <div class="tag-list">
+              <span class="tag">TypeScript</span><span class="tag">Next.js 14 (App Router)</span><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">Zod</span>
+              <span class="tag">Supabase / Postgres</span><span class="tag">Row-level security</span><span class="tag">Vercel</span><span class="tag">GitHub</span>
+              <span class="tag">GoHighLevel</span><span class="tag">Make.com</span><span class="tag">Stripe</span><span class="tag">Meta Ads &amp; Conversions API</span>
+              <span class="tag">Windsor.ai</span><span class="tag">Slack API</span><span class="tag">Google Sheets/Drive API</span><span class="tag">Monday.com</span><span class="tag">Hot Prospector</span>
+              <span class="tag">AI-assisted development (Claude)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div
+          class="py-3"
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+          "
+        >
+          <div>
+            <span class="logo" style="font-size: 1.2rem">Hansel Davis · Automation &amp; Full-Stack Developer</span>
+            <p style="font-size: 0.8rem; color: #6b7280; margin-top: 0.5rem">© 2026</p>
+          </div>
+          <a href="../../contact.html" class="btn">Contact me →</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
